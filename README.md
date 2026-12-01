@@ -1,3 +1,5 @@
+https://frontend-phi-lac-0naw5zz2js.vercel.app/
+https://mern-expense-tracker-kebh.onrender.com
 # Spendly — Personal Expense Tracker
 
 A polished MERN-stack expense tracker built with React + Vite, Express, Node.js and MongoDB.
