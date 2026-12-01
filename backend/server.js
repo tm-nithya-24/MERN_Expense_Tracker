@@ -2,6 +2,11 @@ require("dotenv").config();
 
 const express = require("express");
 const mongoose = require("mongoose");
+
+const Expense = require("./models/Expense");
+
+const app = express();
+const PORT = process.env.PORT || 5000;
 const cors = require("cors");
 
 const allowedOrigins = [
@@ -14,10 +19,6 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
-const Expense = require("./models/Expense");
-
-const app = express();
-const PORT = process.env.PORT || 5000;
 
 app.use(cors({
   origin: process.env.CLIENT_URL
