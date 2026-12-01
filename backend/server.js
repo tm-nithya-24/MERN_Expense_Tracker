@@ -9,22 +9,24 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const cors = require("cors");
 
+// Allow local development and deployed Vercel domains
 const allowedOrigins = [
     "http://localhost:5173",
-    process.env.CLIENT_URL
-].filter(Boolean);
+    ...(process.env.CLIENT_URL || "")
+        .split(",")
+        .map((url) => url.trim())
+        .filter(Boolean)
+];
 
+// Configure CORS only once
 app.use(cors({
     origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    optionsSuccessStatus: 204
 }));
 
-app.use(cors({
-  origin: process.env.CLIENT_URL
-    ? process.env.CLIENT_URL.split(",").map((url) => url.trim())
-    : "http://localhost:5173"
-}));
+app.use(express.json({ limit: "10kb" }));
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/api/health", (_req, res) => {
